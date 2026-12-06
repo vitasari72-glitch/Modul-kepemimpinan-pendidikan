@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Modul digital Kepemimpinan Pendidikan dan Budaya Sekolah">
+<title>Kepemimpinan Pendidikan dan Budaya Sekolah | Modul Digital</title>
+<style>
+:root{
+ --navy:#12345a;--blue:#2463a6;--blue2:#397fc2;--sky:#eaf3fb;--ice:#f4f8fc;
+ --gray:#526173;--gray2:#718096;--line:#dce5ee;--paper:#fff;--bg:#edf1f5;
+ --ink:#1c2b3a;--soft:#f5f7fa;--gold:#f2c66d;--green:#25856a;--red:#c6535d;
+ --shadow:0 12px 35px rgba(24,54,84,.09);--sidebar:280px
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:linear-gradient(160deg,#102e50,#1d4d7c 72%,#28618e);color:#fff;z-index:30;display:flex;flex-direction:column;padding:24px 17px 18px;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 9px 20px;border-bottom:1px solid #ffffff2b}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#fff,#c8def2);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 5px 18px #071b333b}
+.brand strong{display:block;font-size:13px;line-height:1.3;letter-spacing:.3px}.brand small{color:#c7d8e8;font-size:11px}
+.nav-label{margin:21px 10px 8px;color:#a9c2d9;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.nav{display:grid;gap:4px}.nav a{color:#d9e7f4;text-decoration:none;padding:9px 11px;border-radius:10px;font-size:12.5px;display:flex;gap:10px;align-items:center;transition:.2s}
+.nav a:hover,.nav a.active{background:#ffffff1c;color:white}.nav a.active{box-shadow:inset 3px 0 #f2c66d}
+.nav .num{width:21px;height:21px;border-radius:7px;background:#ffffff18;display:grid;place-items:center;font-size:10px;color:#dce9f5;flex:none}
+.side-bottom{margin-top:auto;padding:18px 9px 0;color:#bed0e0;font-size:11px;border-top:1px solid #ffffff25}
+.side-bottom strong{color:white;display:block;font-size:12px;margin-bottom:4px}
+.main{margin-left:var(--sidebar);min-height:100vh}
+.topbar{height:64px;position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.breadcrumb{font-size:12px;color:var(--gray2)}.top-actions{display:flex;gap:9px;align-items:center}
+.btn{border:1px solid var(--line);background:white;color:var(--navy);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--blue2);transform:translateY(-1px)}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.menu-btn{display:none}
+.progress-wrap{height:3px;background:#e6edf4}.progress{height:3px;background:linear-gradient(90deg,#2c70b3,#6bb0df);width:0;transition:width .2s}
+.content{max-width:1120px;margin:0 auto;padding:36px 42px 80px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#12345a 0%,#1f5b91 65%,#4387b7 100%);border-radius:24px;padding:42px 44px;color:white;box-shadow:var(--shadow);margin-bottom:28px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:330px;height:330px;right:-90px;top:-170px}
+.hero:after{width:230px;height:230px;right:80px;top:130px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#c5dbee;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.12;max-width:740px;margin:15px 0 14px;letter-spacing:-1.2px}
+.hero p{color:#dce9f4;max-width:680px;margin:0 0 23px;font-size:15px}
+.identity{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid #ffffff35;padding-top:17px;font-size:12px;color:#dce9f4}.identity b{color:white;display:block;font-size:12px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tag{background:#ffffff19;border:1px solid #ffffff30;border-radius:30px;padding:5px 10px;font-size:10px;color:#edf6ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 20px #18365408}
+.stat .icon{width:34px;height:34px;border-radius:10px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:17px;margin-bottom:12px}
+.stat strong{display:block;font-size:20px;color:var(--navy);line-height:1.2}.stat span{font-size:11px;color:var(--gray2)}
+.section{margin-top:48px;scroll-margin-top:85px}
+.section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.section-no{width:42px;height:42px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:800;flex:none}
+.section h2{font-size:27px;letter-spacing:-.6px;line-height:1.25;color:var(--navy);margin:0 0 6px}
+.section-head p{margin:0;color:var(--gray2);font-size:13px}
+h3{color:#1b4772;font-size:19px;line-height:1.35;margin:26px 0 10px}h4{font-size:15px;color:#244e76;margin:18px 0 7px}
+p{margin:8px 0 13px}ul,ol{padding-left:22px}li{margin:5px 0}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:21px 23px;margin:14px 0;box-shadow:0 6px 22px #193a5707}
+.card.blue{background:var(--ice);border-color:#d9e8f6}.card.gold{background:#fffaf0;border-color:#f1e1bd}
+.callout{border-left:4px solid var(--blue2);background:#edf5fc;padding:14px 17px;border-radius:0 12px 12px 0;margin:17px 0;color:#284b6b}
+.callout.warn{border-color:#d5a33e;background:#fff8e9;color:#69501d}.callout.green{border-color:var(--green);background:#edf8f4;color:#245b4d}
+.kicker{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);font-weight:800}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.mini{padding:16px;background:#f7f9fc;border:1px solid var(--line);border-radius:13px}.mini h4{margin:0 0 6px}.mini p{font-size:13px;color:var(--gray);margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;background:white;border-radius:12px;overflow:hidden}
+th{background:#eaf2fa;color:#204d77;text-align:left;font-weight:800}td,th{padding:11px 13px;border-bottom:1px solid #e5ebf1;vertical-align:top}tr:last-child td{border-bottom:0}
+details{background:white;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:14px 17px;font-weight:750;color:#244e76;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:18px;color:var(--blue2)}details[open] summary:after{content:"−"}
+.detail-body{padding:0 17px 16px;color:#45596c;font-size:13.5px}
+.pill{display:inline-block;background:#eaf3fb;color:#285b89;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:800;margin:3px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:17px 0}
+.flow div{background:#edf4fb;border:1px solid #d8e6f3;border-radius:12px;padding:13px;text-align:center;color:#244e76;font-size:12px;font-weight:700}
+.flow div b{display:block;font-size:20px;color:#3478b5;margin-bottom:5px}
+.quiz{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin:14px 0}
+.quiz h4{margin:0 0 12px}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;font-size:13px}
+.option:hover{background:#f4f8fc}.option input{margin-top:4px;accent-color:var(--blue)}
+.feedback{display:none;padding:11px 13px;border-radius:9px;margin-top:10px;font-size:12px}.feedback.show{display:block}.feedback.good{background:#eaf7f1;color:#21634e}.feedback.bad{background:#fff3e9;color:#8a4d22}
+.case{border:1px solid #d8e4ef;border-radius:14px;padding:17px;margin:12px 0;background:linear-gradient(120deg,#f7fafe,#fff)}
+.case strong{color:#1c4f7d}.case textarea{width:100%;min-height:100px;border:1px solid #d5e0ea;border-radius:9px;padding:11px;resize:vertical;margin-top:9px;font:13px/1.6 inherit}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:13px}.checklist input{accent-color:var(--blue);margin-top:4px}
+.reference a{color:#276ba7;text-decoration:none}.reference a:hover{text-decoration:underline}
+.footer{border-top:1px solid var(--line);padding:25px 0;margin-top:55px;color:var(--gray2);font-size:11px}
+.backtop{position:fixed;right:22px;bottom:22px;border:0;border-radius:50%;width:42px;height:42px;background:var(--navy);color:white;box-shadow:var(--shadow);cursor:pointer;display:none}
+@media(max-width:980px){:root{--sidebar:250px}.content{padding:28px 25px 65px}.hero{padding:34px}.three-col{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:transform .25s;width:280px}.sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}.menu-btn{display:inline-flex}.topbar{padding:0 15px}.content{padding:20px 15px 55px}
+ .hero{padding:28px 23px;border-radius:18px}.hero h1{font-size:32px}.identity{gap:12px}
+ .grid{grid-template-columns:1fr 1fr}.two-col,.three-col{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}
+ .section h2{font-size:23px}.top-actions .print-label{display:none}
+}
+@media print{
+ .sidebar,.topbar,.backtop,.btn,.quiz button{display:none!important}.main{margin:0}.content{max-width:none;padding:0 10px}
+ body{background:white;font-size:11pt}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .card,details,.quiz{break-inside:avoid;box-shadow:none}details .detail-body{display:block!important}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">KP</div><div><strong>MODUL PEMBELAJARAN</strong><small>Kepemimpinan Pendidikan</small></div></div>
+ <div class="nav-label">Navigasi materi</div>
+ <nav class="nav" id="nav">
+  <a href="#beranda" class="active"><span class="num">⌂</span> Beranda & capaian</a>
+  <a href="#dasar"><span class="num">01</span> Konsep dasar</a>
+  <a href="#gaya"><span class="num">02</span> Gaya kepemimpinan</a>
+  <a href="#kepala"><span class="num">03</span> Peran kepala sekolah</a>
+  <a href="#budaya"><span class="num">04</span> Budaya positif</a>
+  <a href="#inklusif"><span class="num">05</span> Iklim sekolah inklusif</a>
+  <a href="#regulasi"><span class="num">06</span> Kebijakan & regulasi</a>
+  <a href="#integrasi"><span class="num">07</span> Integrasi konsep</a>
+  <a href="#hots"><span class="num">08</span> Latihan HOTS</a>
+  <a href="#proyek"><span class="num">09</span> Proyek & refleksi</a>
+  <a href="#referensi"><span class="num">10</span> Daftar pustaka</a>
+ </nav>
+ <div class="side-bottom"><strong>Dr. Ifit Novita Sari, S. Sos., M. Pd.</strong>PBSI FKIP Universitas Islam Malang<br><br>Belajar • Menganalisis • Berkolaborasi</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="btn menu-btn" id="menuBtn" aria-label="Buka navigasi">☰</button><div class="breadcrumb">Modul Digital / <b>Kepemimpinan Pendidikan</b></div></div>
+  <div class="top-actions"><span id="progressText" style="font-size:11px;color:#718096">Progres 0%</span><button class="btn" onclick="window.print()">⎙ <span class="print-label">Cetak / Simpan PDF</span></button></div>
+ </header>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <div class="content">
+  <section id="beranda">
+   <div class="hero">
+    <div class="hero-tags"><span class="tag">MODUL PERKULIAHAN</span><span class="tag">MANAJEMEN PENDIDIKAN</span><span class="tag">TEORI • PRAKTIK • HOTS</span></div>
+    <div class="eyebrow">Kepemimpinan • Budaya • Inklusi</div>
+    <h1>Kepemimpinan Pendidikan dan Budaya Sekolah</h1>
+    <p>Membangun kepemimpinan yang berdampak, budaya sekolah yang positif, dan lingkungan belajar yang aman, adil, serta inklusif bagi seluruh peserta didik.</p>
+    <div class="identity">
+     <div><b>Penulis / Pengembang</b>Dr. Ifit Novita Sari, S. Sos., M. Pd.</div>
+     <div><b>Institusi</b>PBSI FKIP Universitas Islam Malang</div>
+    </div>
+   </div>
+   <div class="grid">
+    <div class="stat"><div class="icon">◎</div><strong>4 Pokok</strong><span>Konsep utama pembelajaran</span></div>
+    <div class="stat"><div class="icon">↗</div><strong>C4–C6</strong><span>Analisis, evaluasi, kreasi</span></div>
+    <div class="stat"><div class="icon">▤</div><strong>10 Bagian</strong><span>Materi, latihan, dan referensi</span></div>
+   </div>
+   <div class="card blue">
+    <div class="kicker">Pengantar modul</div>
+    <p>Kualitas sekolah tidak hanya ditentukan oleh kelengkapan sarana atau prestasi akademik. Sekolah juga membutuhkan kepemimpinan yang mampu menggerakkan manusia, budaya organisasi yang sehat, serta iklim yang memastikan setiap peserta didik merasa aman, dihargai, dan memperoleh kesempatan belajar yang bermakna.</p>
+    <p>Modul ini mengajak mahasiswa memahami teori, menghubungkannya dengan konteks sekolah di Indonesia, dan menggunakan kerangka berpikir tingkat tinggi untuk merancang perbaikan.</p>
+   </div>
+   <div class="section-head"><div class="section-no">✓</div><div><h2>Capaian pembelajaran</h2><p>Setelah mempelajari modul, mahasiswa diharapkan mampu:</p></div></div>
+   <div class="card checklist">
+    <label><input type="checkbox"> Menjelaskan konsep, hakikat, dan urgensi kepemimpinan pendidikan.</label>
+    <label><input type="checkbox"> Menganalisis berbagai gaya kepemimpinan dan penerapannya.</label>
+    <label><input type="checkbox"> Mengevaluasi peran kepala sekolah dalam peningkatan mutu pendidikan.</label>
+    <label><input type="checkbox"> Merancang strategi pengembangan budaya sekolah yang positif.</label>
+    <label><input type="checkbox"> Menganalisis iklim sekolah inklusif dan akomodasi yang dibutuhkan.</label>
+    <label><input type="checkbox"> Merumuskan solusi berbasis bukti melalui analisis kasus HOTS.</label>
+   </div>
+   <div class="callout"><b>Petunjuk belajar:</b> Gunakan navigasi di sebelah kiri untuk berpindah bagian. Baca uraian konsep, bandingkan contoh, buka panel penjelasan, lalu kerjakan latihan dan refleksi. Progres membaca akan diperbarui otomatis.</div>
+  </section>
+
+  <section class="section" id="dasar">
+   <div class="section-head"><div class="section-no">01</div><div><h2>Konsep Dasar Kepemimpinan Pendidikan</h2><p>Memahami makna, hakikat, dan fungsi kepemimpinan dalam organisasi sekolah.</p></div></div>
+   <h3>1.1 Pengertian kepemimpinan pendidikan</h3>
+   <p>Kepemimpinan pendidikan merupakan proses memengaruhi, mengarahkan, membimbing, menggerakkan, dan mengembangkan anggota organisasi pendidikan agar bekerja bersama mencapai tujuan pendidikan. Kepemimpinan bukan semata-mata kewenangan formal kepala sekolah, melainkan kemampuan membangun visi bersama, meningkatkan kapasitas pendidik, menciptakan lingkungan belajar kondusif, dan memastikan peserta didik memperoleh layanan bermutu.</p>
+   <div class="card">
+    <h4>Ekosistem kepemimpinan sekolah</h4>
+    <div class="three-col">
+     <div class="mini"><h4>Pengarah</h4><p>Kepala sekolah dan tim kepemimpinan menetapkan visi, prioritas, serta arah pengembangan.</p></div>
+     <div class="mini"><h4>Pelaksana pembelajaran</h4><p>Guru dan tenaga kependidikan mengelola pengalaman belajar dan layanan sekolah.</p></div>
+     <div class="mini"><h4>Mitra pendidikan</h4><p>Peserta didik, orang tua, masyarakat, dan pemangku kepentingan ikut membangun ekosistem.</p></div>
+    </div>
+   </div>
+   <h3>1.2 Hakikat kepemimpinan pendidikan</h3>
+   <ol>
+    <li><b>Proses memengaruhi:</b> membangun kesadaran dan kemauan anggota, bukan sekadar memberi perintah.</li>
+    <li><b>Proses perubahan:</b> menggerakkan sekolah beradaptasi dengan perkembangan kurikulum, teknologi, dan kebutuhan peserta didik.</li>
+    <li><b>Proses membangun hubungan:</b> menumbuhkan kepercayaan, komunikasi, dan kolaborasi.</li>
+    <li><b>Tanggung jawab moral:</b> menjunjung integritas, keadilan, transparansi, dan kepentingan terbaik peserta didik.</li>
+    <li><b>Peningkatan pembelajaran:</b> mengarahkan kebijakan dan aktivitas sekolah pada kualitas pengalaman belajar.</li>
+   </ol>
+   <h3>1.3 Kepemimpinan dan manajemen pendidikan</h3>
+   <p>Kepemimpinan dan manajemen saling melengkapi. Kepemimpinan memberi arah, membangun komitmen, dan menggerakkan perubahan. Manajemen menerjemahkan arah tersebut menjadi perencanaan, pengorganisasian, pelaksanaan, serta pengendalian sumber daya.</p>
+   <table><thead><tr><th>Aspek</th><th>Kepemimpinan</th><th>Manajemen</th></tr></thead><tbody>
+    <tr><td>Orientasi</td><td>Visi, arah, dan perubahan</td><td>Perencanaan dan keteraturan</td></tr>
+    <tr><td>Fokus</td><td>Memengaruhi dan mengembangkan manusia</td><td>Mengelola sumber daya dan proses</td></tr>
+    <tr><td>Aktivitas</td><td>Membangun komitmen, inspirasi, dan inovasi</td><td>Menyusun prosedur, jadwal, dan pembagian tugas</td></tr>
+    <tr><td>Contoh</td><td>Menggerakkan guru untuk meningkatkan mutu pembelajaran</td><td>Menyusun jadwal supervisi dan alokasi anggaran</td></tr>
+   </tbody></table>
+   <div class="callout warn"><b>Catatan:</b> Kepemimpinan tanpa manajemen dapat menghasilkan visi yang tidak terlaksana. Manajemen tanpa kepemimpinan dapat membuat organisasi tertib secara administratif, tetapi kurang berkembang.</div>
+   <h3>1.4 Mengapa kepemimpinan penting?</h3>
+   <ul><li>Menentukan arah dan prioritas pengembangan sekolah.</li><li>Memengaruhi motivasi dan profesionalisme guru.</li><li>Mendukung peningkatan kualitas pembelajaran.</li><li>Membentuk nilai, norma, dan kebiasaan warga sekolah.</li><li>Mengembangkan kemitraan serta kemampuan beradaptasi.</li><li>Membangun lingkungan belajar yang aman, adil, dan inklusif.</li></ul>
+  </section>
+
+  <section class="section" id="gaya">
+   <div class="section-head"><div class="section-no">02</div><div><h2>Gaya Kepemimpinan Pendidikan</h2><p>Pola perilaku pemimpin dalam memengaruhi, mengarahkan, dan memberdayakan warga sekolah.</p></div></div>
+   <p>Gaya kepemimpinan adalah pola perilaku dan pendekatan yang digunakan pemimpin dalam mengambil keputusan, berkomunikasi, menyelesaikan konflik, memotivasi, mendelegasikan tugas, dan mengevaluasi kinerja. Tidak ada satu gaya yang selalu paling tepat untuk semua situasi. Efektivitasnya bergantung pada kebutuhan organisasi, kompetensi anggota, kompleksitas masalah, dan tujuan sekolah.</p>
+   <details open><summary>A. Kepemimpinan otokratis (autocratic)</summary><div class="detail-body"><p>Keputusan terutama berpusat pada pemimpin. Kepala sekolah menetapkan kebijakan, mengatur pelaksanaan, dan mengawasi anggota dengan keterlibatan bawahan yang terbatas.</p><b>Karakteristik:</b><ul><li>Keputusan terpusat dan komunikasi cenderung satu arah.</li><li>Pembagian tugas ditentukan pemimpin.</li><li>Pengawasan dan kepatuhan prosedur menjadi prioritas.</li></ul><b>Contoh:</b> dalam keadaan darurat yang mengancam keselamatan, kepala sekolah segera menghentikan kegiatan dan mengoordinasikan evakuasi.</p><b>Kelebihan:</b> cepat, jelas, berguna dalam keadaan darurat. <b>Keterbatasan:</b> jika menjadi pola permanen, dapat mengurangi kreativitas, partisipasi, dan rasa memiliki guru.</div></details>
+   <details><summary>B. Kepemimpinan demokratis (democratic)</summary><div class="detail-body"><p>Memberi ruang partisipasi warga sekolah dalam perencanaan, keputusan, pelaksanaan, dan evaluasi. Kepala sekolah berperan sebagai fasilitator dialog dan musyawarah.</p><b>Karakteristik:</b> komunikasi dua arah, pendapat guru dihargai, tanggung jawab dibagi, evaluasi terbuka. <b>Contoh:</b> forum guru, komite, dan orang tua merancang program literasi bersama.</p><b>Kelebihan:</b> memperkuat komitmen, kreativitas, dan kerja sama. <b>Keterbatasan:</b> keputusan dapat lebih lama dan perbedaan pendapat perlu dikelola.</div></details>
+   <details><summary>C. Kepemimpinan transformasional (transformational)</summary><div class="detail-body"><p>Mendorong perubahan melalui visi bersama, inspirasi, pengembangan potensi individu, dan peningkatan kapasitas organisasi.</p><ol><li><b>Idealized influence:</b> pemimpin menjadi teladan integritas dan etika.</li><li><b>Inspirational motivation:</b> membangun optimisme dan tujuan bersama.</li><li><b>Intellectual stimulation:</b> mendorong pemikiran kritis, inovasi, dan refleksi.</li><li><b>Individualized consideration:</b> memberi perhatian dan pendampingan sesuai kebutuhan individu.</li></ol><b>Contoh:</b> kepala sekolah mengajak guru mengubah pembelajaran yang dominan ceramah menjadi pembelajaran aktif, memfasilitasi pelatihan, dan mengevaluasi dampaknya.</p><b>Kelebihan:</b> membangun motivasi, inovasi, dan perubahan. <b>Tantangan:</b> membutuhkan komunikasi, konsistensi, sumber daya, dan pengelolaan resistensi.</div></details>
+   <details><summary>D. Kepemimpinan transaksional (transactional)</summary><div class="detail-body"><p>Menekankan target, standar kinerja, tanggung jawab, penghargaan, dan tindakan korektif. Kepala sekolah menetapkan standar dan memantau pencapaian.</p><b>Contoh:</b> sekolah memantau pelaksanaan asesmen, kehadiran, dan tindak lanjut pembelajaran, lalu memberi pengakuan atas praktik kerja yang baik.</p><b>Kelebihan:</b> target dan tanggung jawab jelas. <b>Keterbatasan:</b> bila terlalu dominan, guru dapat berorientasi pada angka dan penghargaan, bukan kualitas belajar secara menyeluruh.</div></details>
+   <details><summary>E. Kepemimpinan instruksional (instructional)</summary><div class="detail-body"><p>Menempatkan kualitas pembelajaran sebagai fokus utama pengelolaan sekolah.</p><ol><li>Menetapkan misi dan tujuan pembelajaran.</li><li>Mengoordinasikan kurikulum, supervisi, asesmen, dan pemantauan pembelajaran.</li><li>Membangun iklim yang mendukung pengembangan profesional guru dan waktu belajar efektif.</li></ol><b>Contoh:</b> ketika literasi rendah, kepala sekolah mengembangkan program lintas mata pelajaran, mendampingi guru, dan memantau perkembangan peserta didik.</p><b>Kelebihan:</b> berorientasi langsung pada pengajaran. <b>Tantangan:</b> memerlukan kompetensi pedagogis dan waktu untuk supervisi yang bermakna.</div></details>
+   <details><summary>F. Kepemimpinan distributif (distributed)</summary><div class="detail-body"><p>Kepemimpinan dipahami sebagai praktik bersama yang melibatkan kepala sekolah, wakil, guru, koordinator, dan tenaga kependidikan sesuai kompetensi serta tanggung jawabnya.</p><b>Contoh:</b> guru memimpin komunitas belajar, koordinator literasi mengelola program literasi, dan tim inklusi mengoordinasikan dukungan aksesibilitas.</p><b>Kelebihan:</b> mengembangkan kapasitas dan rasa memiliki. <b>Tantangan:</b> perlu kejelasan kewenangan, koordinasi, dan akuntabilitas agar tidak terjadi tumpang tindih.</div></details>
+   <details><summary>G. Kepemimpinan situasional (situational)</summary><div class="detail-body"><p>Pemimpin menyesuaikan arahan dan dukungan dengan kompetensi, pengalaman, serta kebutuhan anggota.</p><table><tr><th>Pendekatan</th><th>Gambaran penerapan</th></tr><tr><td>Directing</td><td>Arahan tugas rinci bagi guru yang baru menjalankan tugas.</td></tr><tr><td>Coaching</td><td>Arahan dan dukungan tinggi sambil membangun kemampuan.</td></tr><tr><td>Supporting</td><td>Dukungan dan diskusi bagi anggota yang memiliki kompetensi.</td></tr><tr><td>Delegating</td><td>Wewenang lebih besar kepada anggota yang siap dan kompeten.</td></tr></table><p>Model ini membutuhkan diagnosis kebutuhan yang cermat dan komunikasi agar penyesuaian tidak dipersepsikan sebagai perlakuan tidak adil.</p></div></details>
+   <h3>2.2 Perbandingan gaya kepemimpinan</h3>
+   <table><thead><tr><th>Gaya</th><th>Fokus utama</th><th>Relasi kerja</th><th>Konteks yang dapat sesuai</th></tr></thead><tbody>
+    <tr><td>Otokratis</td><td>Kontrol dan keputusan cepat</td><td>Terpusat</td><td>Situasi darurat atau risiko keselamatan</td></tr>
+    <tr><td>Demokratis</td><td>Partisipasi</td><td>Kolaboratif</td><td>Perumusan program bersama</td></tr>
+    <tr><td>Transformasional</td><td>Visi dan perubahan</td><td>Inspiratif</td><td>Transformasi sekolah</td></tr>
+    <tr><td>Transaksional</td><td>Target dan kinerja</td><td>Berbasis kesepakatan</td><td>Pengelolaan standar operasional</td></tr>
+    <tr><td>Instruksional</td><td>Kualitas pembelajaran</td><td>Pedagogis</td><td>Peningkatan praktik mengajar</td></tr>
+    <tr><td>Distributif</td><td>Pembagian kepemimpinan</td><td>Kolektif</td><td>Pengembangan kapasitas organisasi</td></tr>
+    <tr><td>Situasional</td><td>Penyesuaian dukungan</td><td>Adaptif</td><td>Keragaman kesiapan anggota</td></tr>
+   </tbody></table>
+   <div class="callout green"><b>Sintesis:</b> Kepala sekolah dapat memadukan beberapa pendekatan. Misalnya, kepemimpinan instruksional untuk meningkatkan mutu pembelajaran, distributif untuk memperluas partisipasi, dan transformasional untuk membangun visi perubahan.</div>
+   <h3>2.3 Faktor yang memengaruhi efektivitas</h3>
+   <ul><li>Karakteristik dan kompetensi guru.</li><li>Visi, tujuan, serta tahap perkembangan sekolah.</li><li>Budaya organisasi dan tingkat kepercayaan.</li><li>Ketersediaan sumber daya.</li><li>Kompleksitas permasalahan dan kebutuhan peserta didik.</li><li>Kebijakan pendidikan dan kondisi lingkungan sosial.</li></ul>
+  </section>
+
+  <section class="section" id="kepala">
+   <div class="section-head"><div class="section-no">03</div><div><h2>Peran dan Tanggung Jawab Kepala Sekolah</h2><p>Kepala sekolah sebagai pemimpin pembelajaran, pengelola organisasi, dan penggerak perubahan.</p></div></div>
+   <p>Kepala sekolah bertanggung jawab mengarahkan, mengelola, mengembangkan, dan mengevaluasi penyelenggaraan pendidikan. Keberhasilan perannya terlihat bukan hanya dari ketertiban administrasi, tetapi juga dari kualitas pembelajaran, perkembangan guru, keamanan, dan pengalaman peserta didik.</p>
+   <div class="two-col">
+    <div class="mini"><h4>Educator – pendidik</h4><p>Menjadi teladan, mengembangkan karakter, mendukung pembelajaran berpusat pada peserta didik, dan memfasilitasi pengembangan guru.</p></div>
+    <div class="mini"><h4>Manager – manajer</h4><p>Merencanakan, mengorganisasikan, menggerakkan, mengawasi, dan mengevaluasi sumber daya sekolah.</p></div>
+    <div class="mini"><h4>Administrator</h4><p>Menjamin administrasi kurikulum, peserta didik, kepegawaian, sarana, keuangan, persuratan, dan pelaporan tertib serta akuntabel.</p></div>
+    <div class="mini"><h4>Supervisor</h4><p>Melakukan observasi, dialog reflektif, umpan balik, pendampingan, dan tindak lanjut peningkatan pembelajaran.</p></div>
+    <div class="mini"><h4>Leader – pemimpin</h4><p>Mengembangkan visi, membangun komitmen, mengambil keputusan, menyelesaikan konflik, dan menjadi teladan.</p></div>
+    <div class="mini"><h4>Innovator – inovator</h4><p>Mengembangkan pembaruan pembelajaran, teknologi, layanan peserta didik, kemitraan, dan evaluasi.</p></div>
+    <div class="mini"><h4>Motivator</h4><p>Membangun semangat kerja, memberikan apresiasi yang adil, dan menciptakan lingkungan suportif.</p></div>
+    <div class="mini"><h4>Pengembang kemitraan</h4><p>Membangun kerja sama dengan keluarga, komite, perguruan tinggi, layanan kesehatan, dan masyarakat.</p></div>
+    <div class="mini"><h4>Pengembang budaya</h4><p>Mengembangkan nilai, kebiasaan, disiplin positif, kolaborasi, dan perilaku nondiskriminatif.</p></div>
+    <div class="mini"><h4>Pelindung peserta didik</h4><p>Memastikan keselamatan, kesejahteraan, perlindungan martabat, serta penanganan kekerasan dan diskriminasi.</p></div>
+   </div>
+   <h3>3.1 Fungsi manajerial kepala sekolah</h3>
+   <div class="flow"><div><b>01</b>Planning<br><small>Merencanakan</small></div><div><b>02</b>Organizing<br><small>Mengorganisasi</small></div><div><b>03</b>Actuating<br><small>Menggerakkan</small></div><div><b>04</b>Controlling<br><small>Mengawasi & mengevaluasi</small></div></div>
+   <p>Contoh penerapan: program peningkatan literasi dimulai dengan analisis kebutuhan dan target, pembentukan tim, penyediaan sumber bacaan dan jadwal, pendampingan guru, pemantauan keterlibatan peserta didik, lalu evaluasi untuk menentukan perbaikan.</p>
+   <h3>3.2 Supervisi sebagai pembinaan profesional</h3>
+   <ol><li>Mengidentifikasi kebutuhan dan masalah pembelajaran.</li><li>Menyusun program supervisi.</li><li>Melakukan observasi pembelajaran.</li><li>Mengumpulkan bukti secara objektif.</li><li>Melaksanakan dialog reflektif.</li><li>Memberikan umpan balik spesifik dan konstruktif.</li><li>Menyepakati tindak lanjut dan mengevaluasi perkembangan.</li></ol>
+   <div class="callout"><b>Contoh:</b> observasi menunjukkan peserta didik kurang aktif berdiskusi. Kepala sekolah bersama guru menelaah penyebab, merancang strategi kolaboratif, mencoba penerapan, lalu melihat kembali bukti keterlibatan peserta didik.</div>
+   <h3>3.3 Kompetensi kepala sekolah</h3>
+   <table><tr><th>Kompetensi</th><th>Makna</th><th>Contoh implementasi</th></tr><tr><td>Kepribadian</td><td>Integritas, etika, kematangan moral dan emosional</td><td>Menjadi teladan dan mengambil keputusan adil</td></tr><tr><td>Sosial</td><td>Komunikasi dan kolaborasi</td><td>Membangun kemitraan dan hubungan harmonis</td></tr><tr><td>Profesional</td><td>Kemampuan mengembangkan dan mengelola satuan pendidikan</td><td>Mengembangkan visi, pembelajaran, budaya mutu, dan tata kelola</td></tr></table>
+   <h3>3.4 Kepemimpinan sekolah abad ke-21</h3>
+   <ul><li><b>Berbasis data:</b> menggunakan asesmen, kehadiran, supervisi, dan umpan balik untuk mengambil keputusan.</li><li><b>Berpusat pada peserta didik:</b> mempertimbangkan hak, keselamatan, kebutuhan, dan potensi setiap anak.</li><li><b>Kolaboratif:</b> melibatkan guru, keluarga, dan pemangku kepentingan.</li><li><b>Adaptif:</b> merespons perubahan teknologi, sosial, dan pedagogis.</li><li><b>Etis dan berkeadilan:</b> menjaga integritas, transparansi, dan penghormatan terhadap martabat manusia.</li></ul>
+  </section>
+
+  <section class="section" id="budaya">
+   <div class="section-head"><div class="section-no">04</div><div><h2>Pengembangan Budaya Positif Sekolah</h2><p>Nilai, keyakinan, norma, dan kebiasaan yang membentuk kehidupan organisasi sekolah.</p></div></div>
+   <h3>4.1 Pengertian budaya sekolah</h3>
+   <p>Budaya sekolah adalah keseluruhan nilai, keyakinan, norma, asumsi, kebiasaan, tradisi, dan pola perilaku yang berkembang serta menjadi pedoman warga sekolah. Budaya terlihat dalam cara kepala sekolah memimpin, guru mengajar, peserta didik berinteraksi, dan warga sekolah menyelesaikan masalah.</p>
+   <div class="callout warn"><b>Budaya yang dinyatakan belum tentu budaya yang dijalankan.</b> Sekolah mungkin memiliki slogan “sekolah ramah”, tetapi jika peserta didik dipermalukan atau perundungan diabaikan, praktik sehari-hari belum mencerminkan slogan tersebut.</div>
+   <h3>4.2 Unsur budaya sekolah</h3>
+   <div class="two-col">
+    <div class="mini"><h4>Nilai</h4><p>Prinsip penting: kejujuran, tanggung jawab, disiplin, empati, keadilan, dan toleransi.</p></div>
+    <div class="mini"><h4>Norma</h4><p>Standar perilaku: tidak merundung, menghargai pendapat, menjaga kebersihan, dan tidak diskriminatif.</p></div>
+    <div class="mini"><h4>Keyakinan dan asumsi</h4><p>Pandangan mendasar, misalnya setiap peserta didik memiliki potensi untuk berkembang.</p></div>
+    <div class="mini"><h4>Kebiasaan dan tradisi</h4><p>Praktik berulang seperti membaca, menyapa, refleksi, gotong royong, dan diskusi guru.</p></div>
+    <div class="mini"><h4>Simbol dan artefak</h4><p>Visi, misi, tata tertib, slogan, lambang, tata ruang, dan karya peserta didik.</p></div>
+   </div>
+   <h3>4.3 Budaya positif sekolah</h3>
+   <p>Budaya positif merupakan pola nilai, kebiasaan, hubungan, dan perilaku yang dikembangkan untuk menciptakan lingkungan belajar yang aman, nyaman, menghargai martabat manusia, mendukung perkembangan peserta didik, dan meningkatkan kualitas pendidikan.</p>
+   <h4>Karakteristik utama</h4>
+   <ul><li>Menghargai setiap individu tanpa diskriminasi.</li><li>Mengembangkan disiplin melalui kesadaran dan tanggung jawab.</li><li>Membangun hubungan yang sehat dan saling percaya.</li><li>Mengutamakan keselamatan dan kesejahteraan.</li><li>Mendorong partisipasi dan suara peserta didik.</li><li>Menumbuhkan budaya belajar, refleksi, dan perbaikan.</li><li>Menjadi tanggung jawab seluruh warga sekolah.</li></ul>
+   <h3>4.4 Tiga tingkatan budaya menurut Edgar H. Schein</h3>
+   <div class="card">
+    <div style="background:#eaf3fb;border-radius:12px;padding:15px;margin-bottom:9px"><span class="pill">TINGKAT 1</span><h4>Artefak</h4><p>Hal yang dapat diamati: seragam, tata ruang, slogan, tata tertib, upacara, dan kebiasaan menyapa.</p></div>
+    <div style="background:#fff5dc;border-radius:12px;padding:15px;margin-bottom:9px"><span class="pill">TINGKAT 2</span><h4>Nilai yang dianut</h4><p>Prinsip yang dinyatakan: kejujuran, disiplin, toleransi, gotong royong, dan keadilan.</p></div>
+    <div style="background:#eaf6ef;border-radius:12px;padding:15px"><span class="pill">TINGKAT 3</span><h4>Asumsi dasar</h4><p>Keyakinan mendalam yang memengaruhi perilaku, misalnya keyakinan bahwa semua anak dapat berkembang.</p></div>
+   </div>
+   <p><b>Contoh analisis:</b> slogan “Semua Anak Bisa Berprestasi” adalah artefak. Pernyataan bahwa semua anak berhak berkembang adalah nilai yang dianut. Namun, jika perhatian guru hanya diberikan kepada peserta didik dengan nilai tinggi, asumsi dasar yang berjalan belum sejalan dengan nilai inklusif.</p>
+   <h3>4.5 Strategi mengembangkan budaya positif</h3>
+   <details open><summary>1. Merumuskan nilai inti bersama</summary><div class="detail-body">Tentukan nilai yang relevan dan terjemahkan menjadi perilaku yang dapat diamati. Contoh: integritas diwujudkan melalui kejujuran; empati melalui kepedulian; inklusivitas melalui kesempatan berpartisipasi.</div></details>
+   <details><summary>2. Membangun keteladanan</summary><div class="detail-body">Kepala sekolah dan guru perlu konsisten mempraktikkan nilai yang disampaikan. Keteladanan lebih kuat daripada instruksi yang tidak diikuti perilaku.</div></details>
+   <details><summary>3. Mengembangkan disiplin positif</summary><div class="detail-body">Disiplin positif menekankan kesadaran, tanggung jawab, pengendalian diri, dan penghormatan. Ketika peserta didik merusak fasilitas, guru mengajak memahami dampak, bertanggung jawab, dan melakukan perbaikan yang sesuai. Pendekatan restoratif tidak boleh mengabaikan keselamatan korban dan akuntabilitas pelaku.</div></details>
+   <details><summary>4. Membangun komunikasi positif</summary><div class="detail-body">Biasakan komunikasi santun, terbuka, tidak merendahkan, tidak diskriminatif, dan memberi ruang bagi pendapat.</div></details>
+   <details><summary>5. Mengembangkan kolaborasi guru</summary><div class="detail-body">Lakukan diskusi rutin, lesson study, berbagi praktik baik, observasi sejawat, refleksi, dan pemecahan masalah bersama.</div></details>
+   <details><summary>6. Mengintegrasikan nilai dalam pembelajaran</summary><div class="detail-body">Kejujuran dapat dibangun dalam asesmen, toleransi dalam diskusi kelompok, tanggung jawab dalam proyek, dan kepedulian melalui pembelajaran berbasis masalah sosial.</div></details>
+   <details><summary>7. Membangun kemitraan keluarga</summary><div class="detail-body">Kembangkan komunikasi dua arah, konsultasi, pertemuan berkala, dan kegiatan kolaborasi sekolah-keluarga.</div></details>
+   <details><summary>8. Mengembangkan budaya aman digital</summary><div class="detail-body">Cegah perundungan siber, lindungi data pribadi, periksa kebenaran informasi, hargai hak cipta, dan jaga etika komunikasi digital.</div></details>
+   <h3>4.6 Siklus implementasi budaya positif</h3>
+   <div class="flow"><div><b>1</b>Identifikasi<br><small>Survei, observasi, wawancara</small></div><div><b>2</b>Penetapan nilai<br><small>Tujuan dan indikator</small></div><div><b>3</b>Perencanaan<br><small>Program dan penanggung jawab</small></div><div><b>4</b>Pelaksanaan<br><small>Pembiasaan dan keteladanan</small></div></div>
+   <div class="flow"><div><b>5</b>Pemantauan<br><small>Data dan umpan balik</small></div><div><b>6</b>Evaluasi<br><small>Hasil dan hambatan</small></div><div><b>7</b>Perbaikan<br><small>Tindak lanjut</small></div><div><b>↻</b>Keberlanjutan<br><small>Siklus berulang</small></div></div>
+   <h3>4.7 Indikator keberhasilan budaya positif</h3>
+   <table><tr><th>Dimensi</th><th>Indikator yang dapat diamati</th></tr><tr><td>Hubungan sosial</td><td>Interaksi saling menghargai dan berkurangnya pengucilan</td></tr><tr><td>Disiplin</td><td>Kepatuhan terhadap kesepakatan dan tanggung jawab</td></tr><tr><td>Keamanan</td><td>Penanganan insiden dan rasa aman warga sekolah</td></tr><tr><td>Kesejahteraan</td><td>Peserta didik merasa diterima dan didukung</td></tr><tr><td>Kolaborasi</td><td>Kerja sama dan refleksi antarguru</td></tr><tr><td>Partisipasi</td><td>Keterlibatan peserta didik dan orang tua</td></tr></table>
+   <div class="callout warn"><b>Hati-hati dalam evaluasi:</b> tidak adanya laporan pelanggaran belum membuktikan tidak adanya masalah. Bisa jadi warga sekolah belum merasa aman atau percaya untuk melapor. Gunakan survei anonim, wawancara, observasi, dan data insiden secara bersama.</div>
+  </section>
+
+  <section class="section" id="inklusif">
+   <div class="section-head"><div class="section-no">05</div><div><h2>Iklim Sekolah Inklusif</h2><p>Memastikan setiap peserta didik diterima, dihargai, dapat berpartisipasi, dan memperoleh dukungan.</p></div></div>
+   <h3>5.1 Pengertian iklim sekolah</h3>
+   <p>Iklim sekolah adalah persepsi dan pengalaman warga sekolah terhadap kualitas lingkungan sosial, emosional, fisik, akademik, serta hubungan interpersonal di sekolah. Iklim terlihat dari rasa aman peserta didik, kualitas hubungan antarteman, dukungan guru, dan respons sekolah terhadap kebutuhan individu.</p>
+   <h3>5.2 Budaya dan iklim sekolah: apa bedanya?</h3>
+   <table><tr><th>Budaya sekolah</th><th>Iklim sekolah</th></tr><tr><td>Nilai, keyakinan, norma, dan kebiasaan yang berkembang.</td><td>Pengalaman dan persepsi warga sekolah terhadap lingkungan.</td></tr><tr><td>Menjawab: apa yang diyakini dan dibiasakan?</td><td>Menjawab: bagaimana warga sekolah merasakan kehidupan sekolah?</td></tr><tr><td>Contoh: sekolah membiasakan penghargaan terhadap perbedaan.</td><td>Contoh: peserta didik merasa diterima dan tidak dikucilkan.</td></tr></table>
+   <h3>5.3 Pengertian pendidikan inklusif</h3>
+   <p>Pendidikan inklusif merupakan pendekatan penyelenggaraan pendidikan yang mengakui keberagaman peserta didik dan berupaya menghilangkan hambatan agar setiap individu dapat berpartisipasi serta memperoleh kesempatan belajar bermakna. Inklusivitas mencakup keberagaman kemampuan, latar belakang sosial ekonomi, bahasa, budaya, agama, kondisi keluarga, dan kebutuhan disabilitas.</p>
+   <div class="callout green"><b>Kesetaraan tidak selalu berarti perlakuan yang sama.</b> Peserta didik mungkin membutuhkan dukungan berbeda agar memperoleh kesempatan belajar yang setara. Akomodasi yang layak adalah penyesuaian yang diperlukan bagi peserta didik penyandang disabilitas; pendidikan inklusif merupakan pendekatan yang lebih luas.</div>
+   <h3>5.4 Prinsip iklim sekolah inklusif</h3>
+   <div class="three-col">
+    <div class="mini"><h4>Kesetaraan</h4><p>Setiap peserta didik memperoleh kesempatan untuk belajar dan berkembang.</p></div>
+    <div class="mini"><h4>Penghargaan</h4><p>Keberagaman diakui dan tidak menjadi dasar stigma.</p></div>
+    <div class="mini"><h4>Non-diskriminasi</h4><p>Mencegah pengucilan, pembatasan akses, dan perlakuan tidak adil.</p></div>
+    <div class="mini"><h4>Partisipasi</h4><p>Setiap peserta didik dapat terlibat dalam pembelajaran dan kehidupan sekolah.</p></div>
+    <div class="mini"><h4>Aksesibilitas</h4><p>Fasilitas, komunikasi, materi, dan layanan dapat diakses.</p></div>
+    <div class="mini"><h4>Rasa memiliki</h4><p>Peserta didik merasa diterima, diakui, dan menjadi bagian komunitas.</p></div>
+   </div>
+   <h3>5.5 Dimensi iklim sekolah inklusif</h3>
+   <details open><summary>Dimensi fisik</summary><div class="detail-body">Ruang kelas aman, jalur akses, ramp, pegangan, toilet aksesibel, pencahayaan, ventilasi, dan penataan ruang yang mendukung mobilitas.</div></details>
+   <details><summary>Dimensi sosial</summary><div class="detail-body">Hubungan saling menghargai, peserta didik saling membantu, konflik ditangani adil, dan perundungan tidak dibiarkan.</div></details>
+   <details><summary>Dimensi emosional dan psikologis</summary><div class="detail-body">Peserta didik aman mengemukakan pendapat, tidak takut dipermalukan, dan memperoleh dukungan ketika menghadapi kesulitan.</div></details>
+   <details><summary>Dimensi akademik</summary><div class="detail-body">Metode, materi, dan asesmen memperhatikan keberagaman kemampuan serta kebutuhan belajar. Peserta didik memperoleh dukungan untuk berpartisipasi dan menunjukkan pemahaman.</div></details>
+   <details><summary>Dimensi kebijakan dan tata kelola</summary><div class="detail-body">Kebijakan nondiskriminatif, prosedur penanganan pelanggaran, pelibatan keluarga, anggaran aksesibilitas, dan evaluasi berkala.</div></details>
+   <h3>5.6 Strategi kepala sekolah membangun iklim inklusif</h3>
+   <ol><li><b>Pemetaan kebutuhan:</b> identifikasi hambatan mobilitas, komunikasi, akses materi, dukungan belajar, serta hambatan sosial-emosional secara etis dan rahasia.</li><li><b>Pembelajaran responsif:</b> sediakan variasi teks, gambar, audio, video, instruksi bertahap, waktu yang sesuai, dan alternatif cara menunjukkan pemahaman.</li><li><b>Aksesibilitas fisik:</b> audit ramp, jalur, toilet, penataan ruang, dan fasilitas pendukung.</li><li><b>Kompetensi guru:</b> fasilitasi pelatihan pendidikan inklusif, identifikasi hambatan, pembelajaran berdiferensiasi, media aksesibel, dan komunikasi.</li><li><b>Hubungan sosial:</b> proyek kelompok heterogen, teman belajar, seni dan olahraga adaptif, serta kampanye anti-diskriminasi.</li><li><b>Kemitraan:</b> libatkan orang tua, Unit Layanan Disabilitas, dan tenaga ahli sesuai kebutuhan.</li><li><b>Kebijakan adil:</b> tinjau aturan agar tidak tanpa sengaja membatasi akses atau partisipasi.</li></ol>
+   <h3>5.7 Akomodasi yang layak</h3>
+   <p>Permendikbudristek Nomor 48 Tahun 2023 mengatur akomodasi yang layak bagi peserta didik penyandang disabilitas pada satuan pendidikan. Tujuannya memastikan kesamaan kesempatan, akses terhadap pendidikan bermutu, dan layanan yang menghargai peserta didik.</p>
+   <table><tr><th>Aspek dukungan</th><th>Contoh</th></tr><tr><td>Anggaran</td><td>Pendanaan kebutuhan aksesibilitas dan layanan pendukung.</td></tr><tr><td>Sarana dan prasarana</td><td>Ramp, toilet aksesibel, teknologi bantu, dan media komunikasi.</td></tr><tr><td>Pendidik dan tenaga kependidikan</td><td>Penyiapan tenaga pendidik serta dukungan layanan yang diperlukan.</td></tr><tr><td>Kurikulum dan pembelajaran</td><td>Penyesuaian pembelajaran dan penilaian sesuai kebutuhan.</td></tr></table>
+   <p>Bentuk akomodasi perlu didasarkan pada asesmen fungsional dan kebutuhan individu, bukan asumsi. Konsultasi melibatkan peserta didik, orang tua/wali, serta Unit Layanan Disabilitas sesuai ketentuan.</p>
+   <div class="card blue"><h4>Contoh penyesuaian berdasarkan kebutuhan</h4><ul><li>Hambatan mobilitas: akses ramp, penataan ruang, dan toilet yang mudah digunakan.</li><li>Hambatan penglihatan: bahan braille atau format digital aksesibel sesuai kebutuhan.</li><li>Hambatan pendengaran: dukungan visual, teks, atau penerjemah bahasa isyarat sesuai kebutuhan.</li><li>Hambatan tertentu dalam pembelajaran: penyesuaian penyajian materi, instruksi, waktu, atau asesmen berdasarkan identifikasi kebutuhan.</li></ul></div>
+   <h3>5.8 Hambatan dan alternatif solusi</h3>
+   <table><tr><th>Hambatan</th><th>Dampak</th><th>Alternatif solusi</th></tr><tr><td>Pemahaman guru terbatas</td><td>Pembelajaran kurang responsif</td><td>Pelatihan dan pendampingan</td></tr><tr><td>Sarana belum aksesibel</td><td>Partisipasi terhambat</td><td>Audit aksesibilitas dan perbaikan bertahap</td></tr><tr><td>Stigma sosial</td><td>Pengucilan dan diskriminasi</td><td>Edukasi dan kampanye penghargaan keberagaman</td></tr><tr><td>Anggaran terbatas</td><td>Layanan belum optimal</td><td>Prioritas anggaran dan kemitraan</td></tr><tr><td>Koordinasi lemah</td><td>Dukungan tidak terintegrasi</td><td>Kolaborasi sekolah, keluarga, dan ULD</td></tr></table>
+  </section>
+
+  <section class="section" id="regulasi">
+   <div class="section-head"><div class="section-no">06</div><div><h2>Kebijakan dan Regulasi Indonesia</h2><p>Menghubungkan teori kepemimpinan dan budaya sekolah dengan landasan kebijakan.</p></div></div>
+   <div class="card">
+    <span class="pill">Standar tenaga kependidikan</span><h3>Permendikdasmen Nomor 21 Tahun 2025</h3>
+    <p>Mengatur standar tenaga kependidikan, termasuk kepala satuan pendidikan. Relevansinya mencakup integritas, kompetensi sosial dan profesional, pengembangan budaya mutu, komunikasi, kolaborasi, serta lingkungan pendidikan yang inklusif dan kondusif.</p>
+   </div>
+   <div class="card">
+    <span class="pill">Budaya sekolah aman dan nyaman</span><h3>Permendikdasmen Nomor 6 Tahun 2026</h3>
+    <p>Regulasi ini menjadi rujukan penting untuk pembahasan budaya sekolah aman dan nyaman. Budaya sekolah aman dan nyaman mencakup tata nilai, sikap, kebiasaan, dan perilaku yang mendukung kebutuhan spiritual, perlindungan fisik, kesejahteraan psikologis, keamanan sosiokultural, serta keadaban dan keamanan digital.</p>
+    <h4>Prinsip penyelenggaraan</h4><p><span class="pill">Humanis</span><span class="pill">Komprehensif</span><span class="pill">Partisipatif</span><span class="pill">Kepentingan terbaik anak</span><span class="pill">Nondiskriminatif</span><span class="pill">Inklusif</span><span class="pill">Adil dan setara</span><span class="pill">Berkelanjutan</span></p>
+    <h4>Peran kepala sekolah</h4><ul><li>Menetapkan tata tertib, kode etik, dan prosedur operasional standar.</li><li>Merencanakan kegiatan dan anggaran.</li><li>Melaksanakan supervisi dan pembinaan.</li><li>Memberikan edukasi kepada warga sekolah.</li><li>Melakukan deteksi dini, respons, dan penanganan pelanggaran.</li><li>Membangun kemitraan dengan orang tua/wali dan pemangku kepentingan.</li></ul>
+    <div class="callout warn"><b>Pembaruan penting:</b> Permendikdasmen Nomor 6 Tahun 2026 mencabut Permendikbudristek Nomor 46 Tahun 2023. Karena itu, mekanisme perlindungan sekolah harus merujuk pada ketentuan terbaru dan tidak menganggap struktur TPPK/Satgas dalam kerangka peraturan lama masih berlaku.</div>
+   </div>
+   <div class="card">
+    <span class="pill">Akomodasi yang layak</span><h3>Permendikbudristek Nomor 48 Tahun 2023</h3>
+    <p>Mengatur akomodasi yang layak bagi peserta didik penyandang disabilitas, termasuk dukungan anggaran, sarana-prasarana, pendidik dan tenaga kependidikan, serta kurikulum. Regulasi ini melengkapi kebijakan budaya sekolah aman dan nyaman.</p>
+   </div>
+   <h3>Implikasi bagi kepala sekolah</h3>
+   <ul><li>Menyusun kebijakan sekolah yang nondiskriminatif.</li><li>Mengalokasikan sumber daya untuk kebutuhan peserta didik.</li><li>Membangun budaya aman secara fisik dan psikologis.</li><li>Mengembangkan komunikasi dan kolaborasi.</li><li>Melakukan deteksi dini dan penanganan pelanggaran.</li><li>Mengembangkan pembelajaran inklusif.</li><li>Mengevaluasi kebijakan berdasarkan bukti.</li></ul>
+   <div class="callout"><b>Catatan akademik:</b> Teori menjelaskan konsep dan praktik organisasi; regulasi memberikan landasan normatif. Saat menggunakan materi untuk kebijakan operasional, periksa naskah resmi dan status peraturan pada JDIH karena ketentuan dapat diperbarui.</div>
+  </section>
+
+  <section class="section" id="integrasi">
+   <div class="section-head"><div class="section-no">07</div><div><h2>Integrasi Kepemimpinan, Budaya Positif, dan Iklim Inklusif</h2><p>Melihat ketiga konsep sebagai satu kesatuan pengembangan sekolah.</p></div></div>
+   <div class="card">
+    <div style="background:#eaf3fb;padding:18px;border-radius:12px;text-align:center"><span class="pill">ARAH DAN PENGGERAK</span><h3 style="margin:7px 0;color:#194c7a">KEPEMIMPINAN PENDIDIKAN</h3><p style="margin:0;font-size:13px">Menentukan visi, kebijakan, keteladanan, pengelolaan, dan arah perubahan.</p></div>
+    <div style="text-align:center;font-size:23px;color:#6b8ead;padding:5px">↓</div>
+    <div style="background:#fff5dc;padding:18px;border-radius:12px;text-align:center"><span class="pill">NILAI DAN KEBIASAAN</span><h3 style="margin:7px 0;color:#795916">BUDAYA POSITIF SEKOLAH</h3><p style="margin:0;font-size:13px">Menerjemahkan arah kepemimpinan menjadi norma, kebiasaan, dan perilaku warga sekolah.</p></div>
+    <div style="text-align:center;font-size:23px;color:#6b8ead;padding:5px">↓</div>
+    <div style="background:#eaf6ef;padding:18px;border-radius:12px;text-align:center"><span class="pill">PENGALAMAN WARGA SEKOLAH</span><h3 style="margin:7px 0;color:#27664d">IKLIM SEKOLAH INKLUSIF</h3><p style="margin:0;font-size:13px">Mewujudkan pengalaman belajar yang aman, nyaman, adil, dan menghargai keberagaman.</p></div>
+    <div style="text-align:center;font-size:23px;color:#6b8ead;padding:5px">↓</div>
+    <div style="background:#f1edfa;padding:18px;border-radius:12px;text-align:center"><span class="pill">HASIL YANG DIHARAPKAN</span><h3 style="margin:7px 0;color:#58417f">SEKOLAH YANG BERKUALITAS</h3><p style="margin:0;font-size:13px">Pembelajaran bermutu, kesejahteraan, partisipasi, dan perkembangan seluruh peserta didik.</p></div>
+   </div>
+   <p>Hubungan tersebut bukan sebab-akibat yang otomatis dan satu arah. Kepemimpinan, budaya, dan iklim saling memengaruhi. Pengalaman peserta didik dapat menjadi umpan balik untuk memperbaiki budaya dan kebijakan kepemimpinan.</p>
+   <h3>Contoh penerapan terpadu</h3>
+   <p>Sekolah ingin mengurangi pengucilan dan meningkatkan partisipasi peserta didik dengan kebutuhan belajar beragam. Kepala sekolah menetapkan visi inklusif dan membentuk tim lintas peran (kepemimpinan distributif). Tim menyusun nilai empati, kolaborasi, dan penghargaan (budaya positif), lalu memperbaiki akses pembelajaran, dukungan guru, serta mekanisme suara peserta didik (iklim inklusif). Sekolah mengevaluasi hasil melalui observasi, survei rasa memiliki, data partisipasi, dan umpan balik keluarga.</p>
+  </section>
+
+  <section class="section" id="hots">
+   <div class="section-head"><div class="section-no">08</div><div><h2>Latihan HOTS dan Studi Kasus</h2><p>Mengembangkan kemampuan C4 menganalisis, C5 mengevaluasi, dan C6 mencipta.</p></div></div>
+   <div class="card blue"><b>Panduan pengerjaan</b><p>Jawaban yang baik tidak berhenti pada pendapat. Gunakan konsep atau teori yang relevan, bukti dari kasus, alasan yang logis, dan solusi yang dapat diterapkan. Soal uraian dapat dijawab pada kolom yang tersedia dan dicetak bersama modul.</p></div>
+   <h3>8.1 Kuis pemahaman interaktif</h3>
+   <div class="quiz" data-answer="b"><h4>1. Kepala sekolah mengajak guru menyusun program literasi melalui forum diskusi dan musyawarah. Gaya yang paling menonjol adalah …</h4><label class="option"><input type="radio" name="q1" value="a"> A. Otokratis</label><label class="option"><input type="radio" name="q1" value="b"> B. Demokratis</label><label class="option"><input type="radio" name="q1" value="c"> C. Transaksional</label><label class="option"><input type="radio" name="q1" value="d"> D. Laissez-faire</label><button class="btn primary" onclick="checkQuiz(this)">Periksa jawaban</button><div class="feedback"></div></div>
+   <div class="quiz" data-answer="c"><h4>2. Kepala sekolah memusatkan perhatian pada supervisi pembelajaran, tujuan akademik, dan pengembangan pengajaran. Pendekatan ini disebut …</h4><label class="option"><input type="radio" name="q2" value="a"> A. Kepemimpinan otokratis</label><label class="option"><input type="radio" name="q2" value="b"> B. Kepemimpinan transaksional</label><label class="option"><input type="radio" name="q2" value="c"> C. Kepemimpinan instruksional</label><label class="option"><input type="radio" name="q2" value="d"> D. Kepemimpinan situasional</label><button class="btn primary" onclick="checkQuiz(this)">Periksa jawaban</button><div class="feedback"></div></div>
+   <div class="quiz" data-answer="a"><h4>3. Dalam kerangka Schein, keyakinan mendalam bahwa semua peserta didik dapat berkembang termasuk …</h4><label class="option"><input type="radio" name="q3" value="a"> A. Asumsi dasar</label><label class="option"><input type="radio" name="q3" value="b"> B. Artefak</label><label class="option"><input type="radio" name="q3" value="c"> C. Struktur formal</label><label class="option"><input type="radio" name="q3" value="d"> D. Prosedur administrasi</label><button class="btn primary" onclick="checkQuiz(this)">Periksa jawaban</button><div class="feedback"></div></div>
+   <div class="quiz" data-answer="d"><h4>4. Prinsip utama pendidikan inklusif adalah …</h4><label class="option"><input type="radio" name="q4" value="a"> A. Semua peserta didik harus belajar dengan cara yang sama</label><label class="option"><input type="radio" name="q4" value="b"> B. Peserta didik dengan kebutuhan berbeda dipisahkan</label><label class="option"><input type="radio" name="q4" value="c"> C. Hanya akses fisik yang perlu diperhatikan</label><label class="option"><input type="radio" name="q4" value="d"> D. Menghilangkan hambatan dan menyediakan dukungan sesuai kebutuhan</label><button class="btn primary" onclick="checkQuiz(this)">Periksa jawaban</button><div class="feedback"></div></div>
+   <div class="quiz" data-answer="b"><h4>5. Tidak adanya laporan perundungan di sekolah …</h4><label class="option"><input type="radio" name="q5" value="a"> A. Pasti membuktikan tidak ada perundungan</label><label class="option"><input type="radio" name="q5" value="b"> B. Belum cukup untuk menyimpulkan sekolah bebas perundungan</label><label class="option"><input type="radio" name="q5" value="c"> C. Membuktikan seluruh peserta didik merasa aman</label><label class="option"><input type="radio" name="q5" value="d"> D. Membuat evaluasi tidak diperlukan</label><button class="btn primary" onclick="checkQuiz(this)">Periksa jawaban</button><div class="feedback"></div></div>
+   <h3>8.2 Soal analisis (C4)</h3>
+   <div class="case"><strong>Soal 1 – Analisis gaya kepemimpinan</strong><p>Sebuah sekolah mengalami penurunan kualitas pembelajaran. Kepala sekolah menetapkan seluruh kebijakan secara sepihak dan mewajibkan guru mengikuti program tanpa ruang menyampaikan pendapat. Enam bulan kemudian, kedisiplinan administrasi meningkat, tetapi kreativitas guru menurun dan hubungan kerja kurang harmonis.</p><ol><li>Identifikasi gaya kepemimpinan yang diterapkan.</li><li>Analisis mengapa kebijakan belum meningkatkan kualitas pembelajaran.</li><li>Jelaskan dampaknya terhadap motivasi dan profesionalisme guru.</li><li>Tentukan pendekatan alternatif beserta argumentasi teoretis.</li></ol><textarea placeholder="Tuliskan analisis dan argumentasi Anda..."></textarea></div>
+   <div class="case"><strong>Soal 2 – Analisis budaya sekolah</strong><p>Sekolah memiliki visi membangun peserta didik berkarakter, disiplin, dan toleran. Namun, guru masih mempermalukan peserta didik, terjadi pengucilan, dan penghargaan hanya diberikan kepada prestasi akademik.</p><ol><li>Analisis kesenjangan nilai formal dan praktik.</li><li>Identifikasi unsur budaya yang belum berkembang.</li><li>Jelaskan peran asumsi dasar terhadap perilaku.</li><li>Rumuskan strategi perubahan budaya.</li></ol><textarea placeholder="Tuliskan analisis dan argumentasi Anda..."></textarea></div>
+   <div class="case"><strong>Soal 3 – Analisis kepemimpinan distributif</strong><p>Kepala sekolah membentuk tim pengembangan, tetapi semua keputusan harus disetujui sendiri. Program berjalan lambat dan anggota tim kurang berinisiatif.</p><ol><li>Apakah praktik ini mencerminkan kepemimpinan distributif?</li><li>Identifikasi hambatan distribusi kepemimpinan.</li><li>Analisis hubungan kewenangan, kepercayaan, dan tanggung jawab.</li><li>Rancang pembagian kewenangan yang efektif.</li></ol><textarea placeholder="Tuliskan analisis dan argumentasi Anda..."></textarea></div>
+   <div class="case"><strong>Soal 4 – Analisis iklim sekolah inklusif</strong><p>Peserta didik penyandang disabilitas diterima di sekolah, tetapi tidak dilibatkan dalam kerja kelompok karena dianggap memperlambat tugas. Sarana sekolah juga belum aksesibel.</p><ol><li>Identifikasi hambatan inklusi.</li><li>Analisis dimensi iklim sekolah yang belum terpenuhi.</li><li>Bedakan penerimaan administratif dan praktik inklusif.</li><li>Identifikasi akomodasi yang perlu dipertimbangkan.</li></ol><textarea placeholder="Tuliskan analisis dan argumentasi Anda..."></textarea></div>
+   <h3>8.3 Soal evaluasi (C5)</h3>
+   <div class="case"><strong>Soal 5 – Memilih calon kepala sekolah</strong><p>Kandidat A unggul dalam administrasi, ketegasan, dan keteraturan program. Kandidat B unggul dalam membangun visi, kolaborasi, pemberdayaan guru, dan inovasi pembelajaran. Sekolah sedang menghadapi tantangan peningkatan mutu pembelajaran.</p><p>Evaluasilah kedua kandidat berdasarkan kepemimpinan pembelajaran, manajerial, pengembangan SDM, kemampuan menghadapi perubahan, dan pengembangan budaya. Buat keputusan disertai alasan dan bukti teoretis.</p><textarea placeholder="Tuliskan evaluasi Anda..."></textarea></div>
+   <div class="case"><strong>Soal 6 – Evaluasi budaya disiplin</strong><p>Sekolah menghukum peserta didik terlambat dengan berdiri di lapangan, mempermalukan peserta didik yang tidak mengerjakan tugas, dan mengumumkan pelanggaran kecil melalui pengeras suara. Kepala sekolah menyebut kebijakan berhasil karena keterlambatan menurun.</p><p>Evaluasi ukuran keberhasilan tersebut, dampak psikologis, kesesuaian dengan disiplin positif, dan rumuskan sistem disiplin alternatif yang tegas serta menghargai martabat.</p><textarea placeholder="Tuliskan evaluasi dan rekomendasi Anda..."></textarea></div>
+   <div class="case"><strong>Soal 7 – Evaluasi kebijakan inklusi</strong><p>Sekolah mengalokasikan anggaran untuk fasilitas fisik, tetapi guru belum terlatih dan dukungan pembelajaran belum tersedia.</p><p>Evaluasilah efektivitas kebijakan, jelaskan mengapa fasilitas saja belum cukup, susun prioritas anggaran, dan tentukan indikator keberhasilan inklusi.</p><textarea placeholder="Tuliskan evaluasi dan rekomendasi Anda..."></textarea></div>
+   <div class="case"><strong>Soal 8 – Evaluasi sistem penghargaan</strong><p>Kepala sekolah memberi penghargaan kepada guru berdasarkan target nilai akademik. Beberapa guru kemudian berfokus pada peserta didik berkemampuan tinggi dan kurang memperhatikan peserta didik yang mengalami kesulitan.</p><p>Analisis kelemahan pendekatan tersebut, evaluasi indikator kinerja, jelaskan kontribusi kepemimpinan transformasional, dan rumuskan sistem penghargaan yang adil.</p><textarea placeholder="Tuliskan evaluasi dan rekomendasi Anda..."></textarea></div>
+   <h3>8.4 Soal kreasi (C6)</h3>
+   <div class="case"><strong>Soal 9 – Merancang program budaya positif</strong><p>Sekolah menghadapi rendahnya kedisiplinan, konflik antarpeserta didik, lemahnya kepedulian sosial, dan kurangnya kolaborasi guru.</p><p>Rancang program satu semester yang memuat analisis awal, nilai inti, tujuan, strategi, pembagian peran, jadwal, indikator, serta evaluasi.</p><textarea placeholder="Tuliskan rancangan program Anda..."></textarea></div>
+   <div class="case"><strong>Soal 10 – Merancang model kepemimpinan</strong><p>Sekolah akan bertransformasi menjadi sekolah inovatif, inklusif, dan berorientasi pada mutu pembelajaran.</p><p>Rancang model yang mengintegrasikan minimal tiga gaya kepemimpinan. Jelaskan alasan, pembagian peran, mekanisme keputusan, pengembangan guru, dan evaluasi.</p><textarea placeholder="Tuliskan rancangan model Anda..."></textarea></div>
+   <div class="case"><strong>Soal 11 – Merancang sekolah inklusif</strong><p>Anda menjadi kepala sekolah dengan peserta didik yang beragam kemampuan, latar belakang, dan kebutuhan disabilitas.</p><p>Rancang program satu tahun meliputi kebijakan nondiskriminatif, identifikasi kebutuhan, aksesibilitas, kompetensi guru, strategi pembelajaran, pelibatan orang tua, serta pemantauan.</p><textarea placeholder="Tuliskan rancangan program Anda..."></textarea></div>
+   <div class="case"><strong>Soal 12 – Merancang kebijakan transformasi sekolah</strong><p>Kepala sekolah kurang terbuka terhadap kritik, guru bekerja sendiri-sendiri, peserta didik kurang merasa aman, dan orang tua jarang dilibatkan.</p><p>Susun kebijakan satu tahun yang mengintegrasikan kepemimpinan demokratis, transformasional, distributif, budaya positif, dan iklim inklusif. Jelaskan cara memastikan kebijakan mengubah praktik, bukan sekadar dokumen.</p><textarea placeholder="Tuliskan rancangan kebijakan Anda..."></textarea></div>
+   <h3>8.5 Enam studi kasus diskusi kelompok</h3>
+   <details><summary>Kelompok 1 – Krisis kepemimpinan</summary><div class="detail-body"><p>Kepala sekolah dominan; guru takut menyampaikan kritik; keputusan sepihak; inovasi pembelajaran menurun.</p><b>Tugas:</b> identifikasi akar masalah, analisis dampak, pilih pendekatan kepemimpinan, dan rancang strategi perubahan satu semester.</div></details>
+   <details><summary>Kelompok 2 – Budaya yang hanya berorientasi akademik</summary><div class="detail-body"><p>Penghargaan hanya untuk nilai tertinggi dan kompetisi; perkembangan individu, kreativitas, dan kepedulian sosial kurang diapresiasi.</p><b>Tugas:</b> analisis asumsi dasar, evaluasi sistem penghargaan, rancang budaya prestasi holistik dan indikator yang adil.</div></details>
+   <details><summary>Kelompok 3 – Konflik guru senior dan guru muda</summary><div class="detail-body"><p>Guru muda mengusulkan pembelajaran digital dan proyek; guru senior menolak karena merasa metode lama lebih efektif.</p><b>Tugas:</b> identifikasi penyebab dan kepentingan pihak, rancang strategi pengelolaan konflik, serta program kolaborasi antarguru.</div></details>
+   <details><summary>Kelompok 4 – Sekolah belum siap inklusi</summary><div class="detail-body"><p>Sekolah menerima peserta didik penyandang disabilitas tanpa asesmen kebutuhan, fasilitas aksesibel, dan kesiapan guru.</p><b>Tugas:</b> analisis prinsip inklusi, tanggung jawab kepala sekolah, akomodasi yang layak, dan rencana pengembangan guru.</div></details>
+   <details><summary>Kelompok 5 – Perundungan dan budaya positif</summary><div class="detail-body"><p>Sekolah memiliki slogan anti-perundungan, tetapi ejekan dan pengucilan tetap terjadi. Guru menganggapnya konflik biasa.</p><b>Tugas:</b> analisis kegagalan budaya, evaluasi tanggung jawab, susun deteksi dini, respons, dan pencegahan sesuai regulasi terbaru.</div></details>
+   <details><summary>Kelompok 6 – Transformasi menjadi organisasi pembelajar</summary><div class="detail-body"><p>Sarana sekolah memadai, tetapi guru jarang refleksi, supervisi berorientasi administrasi, dan data asesmen tidak digunakan.</p><b>Tugas:</b> analisis kepemimpinan instruksional, rancang perubahan budaya, komunitas belajar guru, dan evaluasi berbasis data.</div></details>
+   <h3>8.6 Rubrik penilaian HOTS</h3>
+   <table><tr><th>Aspek penilaian</th><th>Bobot</th></tr><tr><td>Ketepatan memahami dan mengidentifikasi masalah</td><td>20%</td></tr><tr><td>Kedalaman analisis dan penggunaan teori</td><td>25%</td></tr><tr><td>Kemampuan mengevaluasi alternatif solusi</td><td>20%</td></tr><tr><td>Kreativitas dan kelayakan rancangan</td><td>25%</td></tr><tr><td>Argumentasi, sistematika, dan sumber</td><td>10%</td></tr><tr><th>Total</th><th>100%</th></tr></table>
+   <p><b>Interpretasi:</b> 86–100 sangat baik; 76–85 baik; 66–75 cukup; di bawah 66 perlu penguatan. Penilaian perlu mempertimbangkan kualitas argumentasi, bukan hanya panjang jawaban.</p>
+  </section>
+
+  <section class="section" id="proyek">
+   <div class="section-head"><div class="section-no">09</div><div><h2>Aktivitas, Proyek, dan Refleksi</h2><p>Menghubungkan konsep dengan praktik nyata di satuan pendidikan.</p></div></div>
+   <h3>9.1 Pertanyaan pemantik diskusi</h3>
+   <ol><li>Apakah kepala sekolah yang tegas selalu merupakan pemimpin efektif?</li><li>Apakah budaya disiplin selalu mencerminkan budaya positif?</li><li>Mengapa sekolah dengan fasilitas lengkap belum tentu memiliki iklim sekolah yang baik?</li><li>Apakah setiap peserta didik harus diperlakukan sama untuk menciptakan keadilan?</li><li>Bagaimana kepala sekolah membangun budaya inklusif ketika sebagian guru masih memiliki pandangan diskriminatif?</li><li>Bagaimana mengukur keberhasilan kepemimpinan selain melalui nilai akademik?</li></ol>
+   <h3>9.2 Proyek: Audit kepemimpinan dan budaya sekolah</h3>
+   <p>Mahasiswa melakukan pengamatan terhadap satu sekolah dengan izin pihak sekolah untuk menganalisis praktik kepemimpinan dan budaya sekolah.</p>
+   <table><tr><th>Komponen</th><th>Fokus pengamatan</th></tr><tr><td>Gaya kepemimpinan</td><td>Cara kepala sekolah mengambil keputusan</td></tr><tr><td>Kepemimpinan instruksional</td><td>Supervisi dan pengembangan pembelajaran</td></tr><tr><td>Kepemimpinan distributif</td><td>Keterlibatan guru dalam pengambilan keputusan</td></tr><tr><td>Budaya positif</td><td>Disiplin, komunikasi, keteladanan, kolaborasi</td></tr><tr><td>Iklim inklusif</td><td>Kesetaraan, partisipasi, aksesibilitas, rasa aman</td></tr><tr><td>Kebijakan</td><td>Kesesuaian kebijakan dengan kebutuhan warga sekolah</td></tr></table>
+   <h4>Luaran proyek</h4><ol><li>Laporan hasil pengamatan.</li><li>Analisis berdasarkan teori kepemimpinan pendidikan.</li><li>Identifikasi kekuatan dan kelemahan sekolah.</li><li>Rekomendasi pengembangan budaya positif.</li><li>Rancangan perbaikan iklim sekolah inklusif.</li></ol>
+   <div class="callout warn"><b>Etika pengumpulan data:</b> minta izin sekolah, jaga kerahasiaan identitas peserta didik, hindari dokumentasi yang melanggar privasi, dan gunakan data hanya untuk tujuan pembelajaran.</div>
+   <h3>9.3 Refleksi individual</h3>
+   <div class="card checklist">
+    <label><input type="checkbox"> Saya dapat menjelaskan perbedaan kepemimpinan dan manajemen.</label>
+    <label><input type="checkbox"> Saya dapat membandingkan gaya kepemimpinan berdasarkan konteks.</label>
+    <label><input type="checkbox"> Saya memahami peran kepala sekolah dalam pembelajaran dan perlindungan peserta didik.</label>
+    <label><input type="checkbox"> Saya dapat membedakan budaya sekolah dan iklim sekolah.</label>
+    <label><input type="checkbox"> Saya dapat menjelaskan prinsip dan contoh akomodasi yang layak.</label>
+    <label><input type="checkbox"> Saya mampu menyusun rekomendasi berdasarkan analisis dan bukti.</label>
+   </div>
+   <div class="case"><strong>Refleksi terbuka</strong><p>Jika Anda menjadi kepala sekolah, perubahan pertama apa yang akan dilakukan untuk membangun budaya positif dan iklim inklusif? Jelaskan alasan, langkah awal, pihak yang perlu dilibatkan, serta indikator keberhasilannya.</p><textarea placeholder="Tuliskan refleksi Anda..."></textarea></div>
+  </section>
+
+  <section class="section" id="referensi">
+   <div class="section-head"><div class="section-no">10</div><div><h2>Daftar Pustaka dan Sumber Rujukan</h2><p>Literatur akademik, laporan internasional, dan regulasi sebagai landasan materi.</p></div></div>
+   <h3>A. Buku dan literatur akademik</h3>
+   <ol class="reference">
+    <li>Bush, T. (2020). <i>Theories of educational leadership and management</i> (5th ed.). SAGE Publications.</li>
+    <li>Hallinger, P. (2003). Leading educational change: Reflections on the practice of instructional and transformational leadership. <i>Cambridge Journal of Education, 33</i>(3), 329–352. <a href="https://doi.org/10.1080/0305764032000122005" target="_blank" rel="noopener">https://doi.org/10.1080/0305764032000122005</a></li>
+    <li>Leithwood, K., Harris, A., &amp; Hopkins, D. (2020). Seven strong claims about successful school leadership revisited. <i>School Leadership &amp; Management, 40</i>(1), 5–22. <a href="https://doi.org/10.1080/13632434.2019.1596077" target="_blank" rel="noopener">https://doi.org/10.1080/13632434.2019.1596077</a></li>
+    <li>Schein, E. H., &amp; Schein, P. A. (2017). <i>Organizational culture and leadership</i> (5th ed.). Wiley.</li>
+    <li>Spillane, J. P. (2006). <i>Distributed leadership</i>. Jossey-Bass.</li>
+    <li>Northouse, P. G. (2021). <i>Leadership: Theory and practice</i> (9th ed.). SAGE Publications.</li>
+   </ol>
+   <h3>B. Laporan dan sumber internasional</h3>
+   <ol start="7" class="reference">
+    <li>UNESCO. (2024). <i>Global education monitoring report 2024/5: Leadership in education—Lead for learning.</i> UNESCO. <a href="https://www.unesco.org/gem-report/en/leadership" target="_blank" rel="noopener">Portal GEM Report</a>.</li>
+    <li>UNESCO International Bureau of Education. (2021). <i>Reaching out to all learners: A resource pack for supporting inclusion and equity in education.</i> UNESCO-IBE.</li>
+    <li>OECD. (2025). <i>Results from TALIS 2024.</i> OECD Publishing. <a href="https://www.oecd.org/education/talis/" target="_blank" rel="noopener">Portal TALIS OECD</a>.</li>
+    <li>Kaplan, I., &amp; Bista, M. B. (2022). <i>Welcoming diversity in the learning environment: Teachers' handbook for inclusive education.</i> UNESCO Bangkok.</li>
+   </ol>
+   <h3>C. Regulasi Indonesia</h3>
+   <ol start="11" class="reference">
+    <li>Republik Indonesia. (2020). <i>Peraturan Pemerintah Nomor 13 Tahun 2020 tentang Akomodasi yang Layak untuk Peserta Didik Penyandang Disabilitas.</i></li>
+    <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2023). <i>Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak untuk Peserta Didik Penyandang Disabilitas.</i></li>
+    <li>Kementerian Pendidikan Dasar dan Menengah. (2025). <i>Permendikdasmen Nomor 21 Tahun 2025 tentang Standar Tenaga Kependidikan.</i></li>
+    <li>Kementerian Pendidikan Dasar dan Menengah. (2026). <i>Permendikdasmen Nomor 6 Tahun 2026 tentang Budaya Sekolah Aman dan Nyaman.</i></li>
+   </ol>
+   <div class="callout"><b>Verifikasi sumber:</b> Untuk penggunaan akademik dan pengambilan keputusan sekolah, telusuri naskah regulasi melalui JDIH kementerian atau basis data peraturan resmi, dan periksa status serta ketentuan perubahannya. Daftar pustaka ini merupakan titik awal penelusuran, bukan pengganti pemeriksaan naskah hukum.</div>
+  </section>
+  <div class="footer">
+   <b>Kepemimpinan Pendidikan dan Budaya Sekolah</b><br>
+   Penulis/Pengembang: Dr. Ifit Novita Sari, S. Sos., M. Pd. · PBSI FKIP Universitas Islam Malang<br>
+   Modul digital pembelajaran. Materi dapat digunakan untuk perkuliahan, diskusi, penugasan, dan pengembangan sekolah.
+  </div>
+ </div>
+</main>
+<button class="backtop" id="backtop" aria-label="Kembali ke atas">↑</button>
+<script>
+const sidebar=document.getElementById('sidebar'),menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>sidebar.classList.remove('open')));
+const sections=[...document.querySelectorAll('main section[id]')],navLinks=[...document.querySelectorAll('.nav a')];
+function updateProgress(){
+ const doc=document.documentElement,scrollable=doc.scrollHeight-innerHeight;
+ const pct=scrollable>0?Math.min(100,Math.round((scrollY/scrollable)*100)):0;
+ document.getElementById('progress').style.width=pct+'%';
+ document.getElementById('progressText').textContent='Progres '+pct+'%';
+ document.getElementById('backtop').style.display=scrollY>500?'block':'none';
+ let current=sections[0].id;
+ for(const s of sections){if(scrollY>=s.offsetTop-140)current=s.id}
+ navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+}
+window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
+document.getElementById('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+function checkQuiz(button){
+ const box=button.closest('.quiz'),answer=box.dataset.answer,selected=box.querySelector('input:checked'),feedback=box.querySelector('.feedback');
+ feedback.className='feedback show';
+ if(!selected){feedback.classList.add('bad');feedback.textContent='Pilih salah satu jawaban terlebih dahulu.';return}
+ if(selected.value===answer){feedback.classList.add('good');feedback.textContent='Tepat! Jawaban Anda benar. Lanjutkan dengan membaca alasan konseptual pada materi.'}
+ else{feedback.classList.add('bad');feedback.textContent='Belum tepat. Tinjau kembali konsep pada bagian terkait, kemudian coba lagi.'}
+}
+</script>
+</body>
+</html>
